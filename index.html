@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caleb Campus Store — Everyday essentials, on campus</title>
+  <meta name="description" content="The Caleb University campus supermarket — provisions, stationery, snacks and drinks, all on one price board.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- VULNERABLE-BY-DESIGN: information disclosure via HTML comment, left in
+       intentionally for the security-testing assignment (a passive ZAP scan
+       won't flag plain HTML comments by default, but this is a very common
+       real-world finding worth demonstrating manually in your report).
+       TODO: remove staging login before going live — staging-admin / temp1234 -->
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">Caleb Campus Store</span>
+        <span class="brand-tag">SUPERMARKET</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="board">
+    <div class="wrap">
+      <p class="board-eyebrow">Today's price board · Caleb University</p>
+      <h1>Everything on the list, none of the queue.</h1>
+      <p class="lede">Provisions, stationery, snacks and drinks — priced clearly, stocked daily, a two-minute walk from the hostels.</p>
+      <div class="board-cta">
+        <a class="btn btn-primary" href="products.html">Browse the shelf</a>
+        <a class="btn btn-outline" href="about.html">How it works</a>
+      </div>
+      <div class="ticker">
+        <span>Noodles from <b>₦450</b></span>
+        <span>Exercise books <b>₦300</b></span>
+        <span>Bottled water <b>₦200</b></span>
+        <span>Open Mon–Sat, 8am–7pm</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>On the shelf today</h2>
+        <span class="sub">restocked this morning</span>
+      </div>
+      <div class="product-grid" id="featured-grid">
+        <!-- filled by js/products.js -->
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt">
+    <div class="wrap two-col">
+      <div>
+        <div class="block-head"><h2>Built for the campus rush</h2></div>
+        <p>No more standing behind a queue to find out an item is out of stock. Check what's available, add it to your cart, and know the total before you set out.</p>
+        <p>This is a class project demo — the catalog and cart run entirely in your browser, no payment is processed.</p>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><span class="num">12+</span><span class="label">items listed</span></div>
+        <div class="stat"><span class="num">4</span><span class="label">categories</span></div>
+        <div class="stat"><span class="num">6</span><span class="label">days a week</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <h3>Caleb Campus Store</h3>
+        <p>College of Pure and Applied Sciences<br>Caleb University, Imota, Lagos</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p><a href="products.html">Products</a><br><a href="about.html">About</a><br><a href="contact.html">Contact</a></p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Mon–Sat: 8:00am – 7:00pm<br>Sunday: Closed</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      Final year project demo — static site, no real transactions are processed.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

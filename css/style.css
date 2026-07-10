@@ -1,0 +1,580 @@
+/* =========================================================
+   Caleb Campus Store — design tokens
+   Concept: a real market price-board. Products are shown as
+   ticket tags (perforated edge + notch), prices set in mono
+   like a receipt, headings set like hand-painted shop signage.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --ink: #16283A;
+  --ink-soft: #4A5A68;
+  --paper: #FFFFFF;
+  --surface: #F1F3EC;
+  --line: #D9DED1;
+  --green: #1F7A4D;
+  --green-dark: #145536;
+  --yellow: #F5B301;
+  --red: #C1440E;
+
+  --font-display: 'Archivo Black', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius: 4px;
+  --max-width: 1160px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- focus visibility ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- header ---------- */
+.site-header {
+  border-bottom: 3px solid var(--ink);
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.brand-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--green-dark);
+  background: var(--yellow);
+  padding: 2px 6px;
+  border-radius: var(--radius);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+  border-bottom-color: var(--green);
+}
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+}
+
+.cart-count {
+  background: var(--red);
+  color: var(--paper);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  padding: 1px 7px;
+}
+
+/* ---------- hero (price board) ---------- */
+.board {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: 6px solid var(--yellow);
+  position: relative;
+  overflow: hidden;
+}
+
+.board .wrap {
+  padding: 72px 24px 56px;
+  position: relative;
+  z-index: 1;
+}
+
+.board-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--yellow);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.board h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.08;
+  margin: 0 0 18px;
+  max-width: 16ch;
+}
+
+.board p.lede {
+  max-width: 52ch;
+  font-size: 1.05rem;
+  color: #D9E0DC;
+  margin: 0 0 28px;
+}
+
+.board-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ticker {
+  border-top: 1px dashed rgba(255,255,255,0.25);
+  margin-top: 44px;
+  padding-top: 16px;
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #B9C4BE;
+}
+
+.ticker span b { color: var(--yellow); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 11px 20px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--yellow);
+}
+.btn-primary:hover { background: #E0A600; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--paper);
+  border-color: rgba(255,255,255,0.5);
+}
+.btn-outline:hover { border-color: var(--paper); }
+
+.btn-dark {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.btn-dark:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+/* ---------- sections ---------- */
+section.block { padding: 56px 0; }
+section.block.alt { background: var(--surface); }
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.block-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.block-head .sub {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- product ticket cards ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.ticket {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ticket-notch {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.ticket-notch.left { left: -11px; }
+.ticket-notch.right { right: -11px; }
+
+.ticket-media {
+  aspect-ratio: 4 / 3;
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  border-bottom: 2px dashed var(--line);
+}
+.ticket-media img { width: 100%; height: 100%; object-fit: cover; }
+
+.ticket-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.ticket-cat {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--green-dark);
+}
+
+.ticket-name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.ticket-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.ticket-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+
+.ticket-price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.ticket-price::before { content: "₦"; font-size: 0.85em; margin-right: 1px; }
+
+.ticket-add {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--green);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.ticket-add:hover { background: var(--green-dark); }
+.ticket-add:disabled { background: var(--line); color: var(--ink-soft); cursor: not-allowed; }
+
+/* ---------- filters ---------- */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.filter-chip {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.filter-chip.active { background: var(--ink); color: var(--paper); }
+
+.search-input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 9px 14px;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* ---------- cart ---------- */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.cart-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+  padding: 10px 8px;
+}
+.cart-table td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.cart-item-name { font-weight: 600; }
+.qty-input {
+  width: 56px;
+  font-family: var(--font-mono);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 5px 6px;
+}
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--red);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.cart-summary {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 20px;
+  max-width: 340px;
+  margin-left: auto;
+  font-family: var(--font-mono);
+}
+.cart-summary .row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+.cart-summary .total {
+  border-top: 2px dashed var(--line);
+  margin-top: 10px;
+  padding-top: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+}
+
+/* ---------- about / contact ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+.stat {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.stat .num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+.stat .label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.contact-form label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+  display: block;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+.form-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- footer ---------- */
+.site-footer {
+  background: var(--ink);
+  color: #C9D3CC;
+  padding: 40px 0 24px;
+  margin-top: 40px;
+}
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.site-footer h3 {
+  font-family: var(--font-display);
+  color: var(--paper);
+  font-size: 1rem;
+  margin: 0 0 10px;
+}
+.site-footer a { text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.footer-bottom {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  color: #8FA098;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .nav-toggle { display: inline-block; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 3px solid var(--ink);
+  }
+  .main-nav.open { display: block; }
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+  }
+  .main-nav li { border-bottom: 1px solid var(--line); }
+  .main-nav a { display: block; padding: 12px 0; }
+  .two-col { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: 1fr; }
+  .site-header .wrap { flex-wrap: wrap; }
+}

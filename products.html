@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Caleb Campus Store</title>
+  <meta name="description" content="Browse provisions, stationery, snacks and drinks at the Caleb University campus store.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">Caleb Campus Store</span>
+        <span class="brand-tag">SUPERMARKET</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>The full shelf</h2>
+        <span class="sub">12 items · updated daily</span>
+      </div>
+
+      <label for="product-search" style="font-family:var(--font-mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:8px;">Search products</label>
+      <input type="search" id="product-search" class="search-input" placeholder="e.g. noodles, pen, water..." style="margin-bottom:22px;">
+
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter by category">
+        <!-- filled by js/products.js -->
+      </div>
+
+      <!-- VULNERABLE-BY-DESIGN: search-banner is populated in js/products.js via
+           innerHTML using an unsanitized URL query parameter (DOM-based XSS).
+           This is intentional for the security-testing assignment. See README
+           "Known vulnerabilities (for coursework demonstration)" before deploying
+           a version you don't want publicly exploitable. -->
+      <p id="search-banner" aria-live="polite"></p>
+
+      <div class="product-grid" id="product-grid">
+        <!-- filled by js/products.js -->
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <h3>Caleb Campus Store</h3>
+        <p>College of Pure and Applied Sciences<br>Caleb University, Imota, Lagos</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p><a href="products.html">Products</a><br><a href="about.html">About</a><br><a href="contact.html">Contact</a></p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Mon–Sat: 8:00am – 7:00pm<br>Sunday: Closed</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      Final year project demo — static site, no real transactions are processed.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "p01",
+    "name": "Indomie Chicken Noodles",
+    "category": "Provisions",
+    "price": 450,
+    "unit": "pack",
+    "stock": 42,
+    "image": "images/products/p01.svg"
+  },
+  {
+    "id": "p02",
+    "name": "Golden Morn Cereal",
+    "category": "Provisions",
+    "price": 1800,
+    "unit": "500g",
+    "stock": 18,
+    "image": "images/products/p02.svg"
+  },
+  {
+    "id": "p03",
+    "name": "Peak Milk (Tin)",
+    "category": "Provisions",
+    "price": 950,
+    "unit": "tin",
+    "stock": 30,
+    "image": "images/products/p03.svg"
+  },
+  {
+    "id": "p04",
+    "name": "A4 Exercise Book",
+    "category": "Stationery",
+    "price": 300,
+    "unit": "piece",
+    "stock": 120,
+    "image": "images/products/p04.svg"
+  },
+  {
+    "id": "p05",
+    "name": "Bic Ballpoint Pen (Blue)",
+    "category": "Stationery",
+    "price": 100,
+    "unit": "piece",
+    "stock": 200,
+    "image": "images/products/p05.svg"
+  },
+  {
+    "id": "p06",
+    "name": "HB Pencil Pack",
+    "category": "Stationery",
+    "price": 500,
+    "unit": "pack of 5",
+    "stock": 60,
+    "image": "images/products/p06.svg"
+  },
+  {
+    "id": "p07",
+    "name": "Bottled Water 75cl",
+    "category": "Drinks",
+    "price": 200,
+    "unit": "bottle",
+    "stock": 150,
+    "image": "images/products/p07.svg"
+  },
+  {
+    "id": "p08",
+    "name": "Chivita Juice",
+    "category": "Drinks",
+    "price": 600,
+    "unit": "1L",
+    "stock": 40,
+    "image": "images/products/p08.svg"
+  },
+  {
+    "id": "p09",
+    "name": "Meat Pie",
+    "category": "Snacks",
+    "price": 400,
+    "unit": "piece",
+    "stock": 25,
+    "image": "images/products/p09.svg"
+  },
+  {
+    "id": "p10",
+    "name": "Gala Sausage Roll",
+    "category": "Snacks",
+    "price": 350,
+    "unit": "piece",
+    "stock": 50,
+    "image": "images/products/p10.svg"
+  },
+  {
+    "id": "p11",
+    "name": "Digestive Biscuits",
+    "category": "Snacks",
+    "price": 700,
+    "unit": "pack",
+    "stock": 35,
+    "image": "images/products/p11.svg"
+  },
+  {
+    "id": "p12",
+    "name": "Reading Glasses Tissue Pack",
+    "category": "Toiletries",
+    "price": 250,
+    "unit": "pack",
+    "stock": 80,
+    "image": "images/products/p12.svg"
+  }
+]

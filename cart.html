@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — Caleb Campus Store</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">Caleb Campus Store</span>
+        <span class="brand-tag">SUPERMARKET</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a class="cart-link" href="cart.html">Cart <span class="cart-count">0</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>Your cart</h2>
+        <span class="sub">stored in this browser only</span>
+      </div>
+      <div id="cart-container"><!-- filled by js/cart.js --></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <h3>Caleb Campus Store</h3>
+        <p>College of Pure and Applied Sciences<br>Caleb University, Imota, Lagos</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <p><a href="products.html">Products</a><br><a href="about.html">About</a><br><a href="contact.html">Contact</a></p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <p>Mon–Sat: 8:00am – 7:00pm<br>Sunday: Closed</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      Final year project demo — static site, no real transactions are processed.
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
